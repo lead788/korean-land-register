@@ -1,0 +1,110 @@
+# korean-land-register — 토지대장 조회 (Korean land register lookup)
+
+[![npm](https://img.shields.io/npm/v/korean-land-register.svg)](https://www.npmjs.com/package/korean-land-register) [![license](https://img.shields.io/npm/l/korean-land-register.svg)](LICENSE)
+
+**토지대장을 조회하는 Node.js 라이브러리(요청→결과 방식).** Look up Korean land registers with an issue-and-wait flow.
+
+의존성 없음 · Node.js 18+ · TypeScript 타입 포함 · ESM/CommonJS 지원
+
+## 30초 시작
+
+```bash
+npm install korean-land-register
+```
+
+```js
+const { requestLandRegister } = require('korean-land-register');
+
+// 인증키는 APICK_API_KEY 환경변수 또는 { apiKey } 옵션으로 전달합니다.
+const result = await requestLandRegister({ address: 'sample-address' });
+console.log(result.data);
+```
+
+## 먼저 요금 없이 체험하기
+
+1. [에이픽](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-land-register)에 가입하고 인증키를 발급받습니다. 가입하면 무료 포인트가 지급됩니다.
+2. `{ test: true }` 옵션을 주면 요금이 차감되지 않는 고정 응답으로 연동을 확인할 수 있습니다. 응답 값은 형식 확인용 예시이며 실제 조회 결과가 아닙니다.
+
+```js
+await requestLandRegister({ address: 'sample-address' }, { test: true });
+```
+
+## 제공 함수
+
+| 함수 | 설명 | 판매가 |
+| --- | --- | --- |
+| `requestLandRegister()` | 토지대장 조회 요청 | 20P |
+| `getLandRegister()` | 토지대장 결과 조회 | 개발가이드 참고 |
+| `waitForLandRegister(id)` | 휴대폰 승인과 결과 준비가 끝날 때까지 기다려 결과를 돌려줍니다 | - |
+
+요금은 실제 호출 기준으로 차감되며 오류 응답은 차감되지 않습니다. 자세한 단가와 규칙은 개발가이드를 확인하세요.
+
+### `requestLandRegister(input, options?)` — 토지대장 조회 요청
+
+| 파라미터 | 타입 | 필수 | 설명 |
+| --- | --- | --- | --- |
+| `address` | string | 필수 | 조회할 주소 |
+| `bungi` | string | 선택 | 번지 |
+| `san` | string | 선택 | 산 여부 |
+| `ledger` | string | 선택 | 대장 구분 |
+| `zipcode` | string | 선택 | 우편번호 |
+
+### `getLandRegister(input, options?)` — 토지대장 결과 조회
+
+| 파라미터 | 타입 | 필수 | 설명 |
+| --- | --- | --- | --- |
+| `transactionId` | string | 필수 | 접수 응답의 transactionId 입니다. |
+
+## 옵션
+
+```js
+{ apiKey, test, baseUrl, timeoutMs }
+```
+
+- `apiKey` — 생략하면 `APICK_API_KEY` 환경변수를 사용합니다.
+- `test` — `true` 이면 요금 없는 고정 응답으로 호출합니다.
+- 실패하면 `ApickError`(`status`, `code`, `message`, `response`)를 던집니다.
+
+## 승인 후 결과 받기 — `waitForLandRegister`
+
+```js
+const { requestLandRegister, waitForLandRegister } = require('korean-land-register');
+const accepted = await requestLandRegister({ address: 'sample-address' });
+// 사용자가 휴대폰에서 승인할 때까지 기다린 뒤 결과를 돌려줍니다.
+const result = await waitForLandRegister(accepted.data.transactionId);
+```
+
+## AI 에이전트로 쓰기
+
+Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npmjs.com/package/apick-mcp)로 에이픽 도구를 바로 쓸 수 있습니다.
+
+## 자주 묻는 질문
+
+**어떻게 동작하나요?**
+
+접수 함수로 인증 요청을 보내면 사용자가 휴대폰에서 승인합니다. 승인과 결과 준비가 끝날 때까지 wait 함수가 기다린 뒤 결과를 돌려줍니다. 승인 유효시간은 5분입니다.
+
+**접수만 하면 요금이 나가나요?**
+
+접수에는 20P 의 인증 요청 요금이 있고, 결과 단가는 결과가 처음 제공될 때 1회 차감됩니다. 같은 결과의 재조회는 무료입니다.
+
+**실패하면 어떻게 되나요?**
+
+토지대장 조회는 휴대폰 승인이 필요하지 않습니다. 승인 거부·만료·실패 응답은 결과 요금이 차감되지 않습니다.
+
+## 함께 쓰는 라이브러리
+
+| 패키지 | npm | GitHub |
+| --- | --- | --- |
+| korean-building-register | [npm](https://www.npmjs.com/package/korean-building-register) | [GitHub](https://github.com/lead788/korean-building-register) |
+| korean-realestate-registry | [npm](https://www.npmjs.com/package/korean-realestate-registry) | [GitHub](https://github.com/lead788/korean-realestate-registry) |
+
+## 링크
+
+- [개발가이드](https://apick.app/dev_guide/data_land_register?utm_source=github&utm_medium=lib&utm_campaign=korean-land-register)
+- [에이픽](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-land-register)
+- 통합 SDK: [`apick-api`](https://www.npmjs.com/package/apick-api)
+
+## 라이선스
+
+MIT

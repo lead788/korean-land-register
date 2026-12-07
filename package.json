@@ -1,0 +1,52 @@
+{
+  "name": "korean-land-register",
+  "version": "1.0.0",
+  "description": "토지대장을 조회하는 Node.js 라이브러리(요청→결과 방식) | Look up Korean land registers with an issue-and-wait flow.",
+  "keywords": [
+    "korean",
+    "korea",
+    "land-register",
+    "land-ledger",
+    "property",
+    "real-estate",
+    "토지대장",
+    "토지대장조회",
+    "토지대장발급",
+    "토지정보",
+    "apick"
+  ],
+  "license": "MIT",
+  "author": "APICK (https://apick.app)",
+  "homepage": "https://apick.app/dev_guide/data_land_register?utm_source=npm&utm_medium=lib&utm_campaign=korean-land-register",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lead788/korean-land-register.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lead788/korean-land-register/issues"
+  },
+  "main": "./src/index.cjs",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "sideEffects": false
+}

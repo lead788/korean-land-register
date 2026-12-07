@@ -1,6 +1,6 @@
 {
   "name": "korean-land-register",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "토지대장을 조회하는 Node.js 라이브러리(요청→결과 방식) | Look up Korean land registers with an issue-and-wait flow.",
   "keywords": [
     "korean",
